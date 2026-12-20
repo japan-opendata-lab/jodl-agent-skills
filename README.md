@@ -49,17 +49,19 @@ jodl-agent-skills/
 
 ### 配置スクリプトを使う方法（推奨）
 
+実行例は `python3` で表記しています。Windows では `py` ランチャー（例: `py -3.14 scripts/install_skills.py --target claude --dry-run`）でも実行できます。
+
 ```bash
 # まずコピー先を確認（実際には書き込まない）
-py scripts/install_skills.py --target claude --dry-run
+python3 scripts/install_skills.py --target claude --dry-run
 
 # 各エージェント標準ディレクトリへ配置（--target: claude | cursor | codex | gemini | antigravity）
-py scripts/install_skills.py --target claude --scope project
-py scripts/install_skills.py --target antigravity --scope project
-py scripts/install_skills.py --target cursor --scope project
+python3 scripts/install_skills.py --target claude --scope project
+python3 scripts/install_skills.py --target antigravity --scope project
+python3 scripts/install_skills.py --target cursor --scope project
 
 # 任意のディレクトリへ配置
-py scripts/install_skills.py --dest /path/to/skills
+python3 scripts/install_skills.py --dest /path/to/skills
 ```
 
 ### 手動コピー
@@ -78,10 +80,10 @@ py scripts/install_skills.py --dest /path/to/skills
 
 ```bash
 # manifest.json の再生成
-py scripts/generate_manifest.py
+python3 scripts/generate_manifest.py
 
 # フロントマター・スラッグ・ライセンス・相対リンク・秘密情報の検査
-py scripts/validate_skills.py
+python3 scripts/validate_skills.py
 ```
 
 ---
@@ -93,7 +95,7 @@ py scripts/validate_skills.py
 必要パッケージ: `numpy`, `pandas`, `scipy`, `matplotlib`, `pyyaml`（スクリプト検証用）
 
 ```bash
-py prototype_did/run_prototype_did.py
+python3 prototype_did/run_prototype_did.py
 # Windows で複数 python3 が登録されておりシバン参照先がずれる場合は:
 # py -3.14 prototype_did/run_prototype_did.py
 ```
