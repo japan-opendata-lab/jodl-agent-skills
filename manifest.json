@@ -1,0 +1,101 @@
+{
+  "name": "jodl-agent-skills",
+  "description": "Japan Open Data Lab 版 Agent Skills v1（自治体パネル DiD 分析・データ検品・作図）",
+  "license": "CC0-1.0",
+  "generated_at": "2026-12-20T20:10:24+09:00",
+  "skill_count": 3,
+  "skills": [
+    {
+      "name": "data-quality-audit",
+      "workflow_stage": "data",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "author": "Japan Open Data Lab",
+      "compatibility": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "gemini-cli",
+        "antigravity"
+      ],
+      "tags": [
+        "data-quality",
+        "qa",
+        "missing-values",
+        "zero-fill-prohibition",
+        "outliers",
+        "boxplot",
+        "provenance",
+        "negative-search",
+        "japan-opendata"
+      ],
+      "description": "公的オープンデータや自治体パネルデータの検品（QA）を実行し、ゼロ埋め禁止（欠損は null 維持）、 一次出典・スナップショット日の明記、「探したけどなかった」結果の明示、IQR 外れ値チェックと 箱ひげ図の必須添付を徹底するデータ検品スキル。 Use when the user asks to audit a dataset, inspect missing values, prevent zero-filling nulls, check outliers with boxplots, verify primary source and snapshot dates, or log negative search results. データ検品・欠損チェック・ゼロ埋め防止・外れ値確認・箱ひげ図・出典/スナップショット日・探したけどなかった項目の記録を依頼されたときに使用。",
+      "path": "skills/data-quality-audit",
+      "support_files": [
+        "examples",
+        "reference.md"
+      ]
+    },
+    {
+      "name": "data-visualization",
+      "workflow_stage": "communication",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "author": "Japan Open Data Lab",
+      "compatibility": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "gemini-cli",
+        "antigravity"
+      ],
+      "tags": [
+        "visualization",
+        "matplotlib",
+        "histogram",
+        "boxplot",
+        "scatter",
+        "event-study",
+        "attribution",
+        "missingness",
+        "japan-opendata"
+      ],
+      "description": "日本の公的データ・自治体分析向けに、分布＝ヒストグラムと箱ひげ図、関係＝散布図、 外れ値確認＝箱ひげ図、DiD＝イベントスタディ図を基本形とし、すべての図に出典・スナップショット日・ 欠損注記フッターを必ず入れる再現可能な作図スキル（Python matplotlib 基準）。 Use when the user asks to plot distributions, histograms, boxplots, scatter plots, event-study coefficient plots, or publication-ready charts with source and missingness notes. 分布のヒストグラム・箱ひげ図・散布図・イベントスタディ図・出典や欠損注記付きの作図を依頼されたときに使用。",
+      "path": "skills/data-visualization",
+      "support_files": [
+        "examples",
+        "reference.md"
+      ]
+    },
+    {
+      "name": "municipality-panel-did",
+      "workflow_stage": "analysis",
+      "version": "0.1.0",
+      "license": "CC0-1.0",
+      "author": "Japan Open Data Lab",
+      "compatibility": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "gemini-cli",
+        "antigravity"
+      ],
+      "tags": [
+        "did",
+        "panel-data",
+        "municipality",
+        "callaway-santanna",
+        "sun-abraham",
+        "event-study",
+        "causal-inference",
+        "japan-opendata"
+      ],
+      "description": "日本の自治体パネルデータ（5 桁 JIS 自治体コード×時点）における差の差法（DiD）分析で、 処置時期のずれ（段階導入 / staggered adoption）を自動判定し、単純 TWFE を安易に主推定とせず Callaway & Sant'Anna (2021) や Sun & Abraham (2021) を優先選択する推定戦略ルールと実装を提供する。 Use when the user asks for municipality panel DiD, staggered adoption, Callaway-Sant'Anna, Sun-Abraham, event study, parallel trends, TWFE diagnostics, or causal inference on regional panel data. 自治体パネルの差の差法・DiD・段階導入・イベントスタディ・平行トレンド・TWFE 比較を依頼されたときに使用。",
+      "path": "skills/municipality-panel-did",
+      "support_files": [
+        "examples",
+        "reference.md"
+      ]
+    }
+  ]
+}
